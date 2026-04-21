@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Engagement Survey — Against Drug Addiction</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --teal-dark: #085041;
+            --teal-mid: #0F6E56;
+            --teal-soft: #1D9E75;
+            --teal-light: #E1F5EE;
+            --amber: #BA7517;
+            --amber-light: #FAEEDA;
+            --amber-warm: #EF9F27;
+            --text-dark: #1a1a1a;
+            --text-mid: #444;
+            --text-muted: #6b7280;
+            --border: #d1d5db;
+            --bg: #f8f9f6;
+            --white: #ffffff;
+            --error: #A32D2D;
+            --error-light: #FCEBEB;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text-dark);
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+        header {
+            background: var(--teal-dark);
+            color: white;
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+        }
+
+        .header-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .header-badge {
+            background: var(--amber-warm);
+            color: var(--teal-dark);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+
+        .header-title {
+            font-family: 'Fraunces', serif;
+            font-size: 17px;
+            font-weight: 600;
+            color: white;
+            line-height: 1.2;
+        }
+
+            .header-title span {
+                display: block;
+                font-family: 'DM Sans', sans-serif;
+                font-size: 11px;
+                font-weight: 400;
+                color: rgba(255,255,255,0.65);
+                letter-spacing: 0.04em;
+                margin-top: 2px;
+            }
+
+        /* PROGRESS BAR */
+        .progress-bar-wrap {
+            background: var(--teal-mid);
+            padding: 10px 24px 14px;
+        }
+
+        .progress-meta {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .progress-label {
+            font-size: 12px;
+            color: rgba(255,255,255,0.75);
+        }
+
+        .progress-step {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--amber-warm);
+        }
+
+        .progress-track {
+            max-width: 820px;
+            margin: 0 auto;
+            height: 4px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--amber-warm);
+            border-radius: 4px;
+            transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+        }
+
+        /* MAIN */
+        main {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 32px 24px 80px;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 40px 40px 36px;
+            margin-bottom: 28px;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .hero::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 5px;
+                background: linear-gradient(90deg, var(--teal-soft), var(--amber-warm));
+            }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--teal-light);
+            color: var(--teal-dark);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+            letter-spacing: 0.04em;
+        }
+
+            .hero-tag::before {
+                content: '';
+                width: 7px;
+                height: 7px;
+                border-radius: 50%;
+                background: var(--teal-soft);
+            }
+
+        .hero h1 {
+            font-family: 'Fraunces', serif;
+            font-size: 32px;
+            font-weight: 600;
+            line-height: 1.2;
+            color: var(--teal-dark);
+            margin-bottom: 14px;
+        }
+
+            .hero h1 em {
+                font-style: italic;
+                color: var(--amber);
+            }
+
+        .hero p {
+            font-size: 15px;
+            color: var(--text-mid);
+            line-height: 1.75;
+            max-width: 580px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 24px;
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+
+        .hero-stat {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .hero-stat-num {
+            font-family: 'Fraunces', serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--teal-dark);
+        }
+
+        .hero-stat-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .privacy-note {
+            background: var(--amber-light);
+            border-left: 3px solid var(--amber-warm);
+            padding: 10px 16px;
+            border-radius: 0 8px 8px 0;
+            font-size: 13px;
+            color: var(--amber);
+            margin-top: 18px;
+            font-weight: 500;
+        }
+
+        /* SURVEY SECTIONS */
+        .survey-section {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px 40px;
+            margin-bottom: 20px;
+            display: none;
+            animation: fadeSlide 0.35s ease;
+        }
+
+            .survey-section.active {
+                display: block;
+            }
+
+        @keyframes fadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 28px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .section-num {
+            width: 36px;
+            height: 36px;
+            min-width: 36px;
+            border-radius: 10px;
+            background: var(--teal-light);
+            color: var(--teal-dark);
+            font-size: 14px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .section-info h2 {
+            font-family: 'Fraunces', serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--teal-dark);
+            margin-bottom: 4px;
+        }
+
+        .section-info p {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* FORM ELEMENTS */
+        .q-block {
+            margin-bottom: 26px;
+        }
+
+            .q-block:last-child {
+                margin-bottom: 0;
+            }
+
+        label.q-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+            label.q-label .req {
+                color: var(--error);
+                margin-left: 2px;
+            }
+
+        .q-hint {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: -6px;
+            margin-bottom: 10px;
+        }
+
+        select, input[type="text"], input[type="email"], input[type="number"], textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            color: var(--text-dark);
+            background: var(--white);
+            transition: border-color 0.2s, box-shadow 0.2s;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+
+            select:focus, input:focus, textarea:focus {
+                outline: none;
+                border-color: var(--teal-soft);
+                box-shadow: 0 0 0 3px rgba(29,158,117,0.12);
+            }
+
+        select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            padding-right: 36px;
+            cursor: pointer;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+            line-height: 1.6;
+        }
+
+        /* RADIO & CHECKBOX GROUPS */
+        .radio-group, .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+            .radio-group.inline, .checkbox-group.inline {
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+        .radio-item, .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: border-color 0.2s, background 0.2s;
+            font-size: 14px;
+            color: var(--text-dark);
+            user-select: none;
+        }
+
+            .radio-item:hover, .checkbox-item:hover {
+                border-color: var(--teal-soft);
+                background: var(--teal-light);
+            }
+
+            .radio-item input, .checkbox-item input {
+                display: none;
+            }
+
+            .radio-item.selected, .checkbox-item.selected {
+                border-color: var(--teal-soft);
+                background: var(--teal-light);
+                color: var(--teal-dark);
+                font-weight: 500;
+            }
+
+        .radio-dot {
+            width: 16px;
+            height: 16px;
+            border: 2px solid var(--border);
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color 0.2s;
+        }
+
+        .radio-item.selected .radio-dot {
+            border-color: var(--teal-soft);
+        }
+
+            .radio-item.selected .radio-dot::after {
+                content: '';
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                background: var(--teal-soft);
+            }
+
+        .check-box {
+            width: 16px;
+            height: 16px;
+            border: 2px solid var(--border);
+            border-radius: 4px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .checkbox-item.selected .check-box {
+            border-color: var(--teal-soft);
+            background: var(--teal-soft);
+        }
+
+            .checkbox-item.selected .check-box::after {
+                content: '';
+                width: 5px;
+                height: 9px;
+                border: 2px solid white;
+                border-top: none;
+                border-left: none;
+                transform: rotate(45deg) translateY(-1px);
+            }
+
+        /* SCALE */
+        .scale-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .scale-item {
+            flex: 1;
+            min-width: 44px;
+            padding: 10px 4px;
+            text-align: center;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+            color: var(--text-mid);
+        }
+
+            .scale-item:hover {
+                border-color: var(--teal-soft);
+                color: var(--teal-soft);
+            }
+
+            .scale-item.selected {
+                background: var(--teal-dark);
+                border-color: var(--teal-dark);
+                color: white;
+            }
+
+        .scale-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        /* NAVIGATION */
+        .nav-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid #f0f0f0;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 11px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            letter-spacing: 0.02em;
+        }
+
+        .btn-back {
+            background: transparent;
+            border: 1.5px solid var(--border);
+            color: var(--text-mid);
+        }
+
+            .btn-back:hover {
+                border-color: var(--teal-soft);
+                color: var(--teal-soft);
+                background: var(--teal-light);
+            }
+
+        .btn-next {
+            background: var(--teal-dark);
+            color: white;
+            padding: 11px 32px;
+        }
+
+            .btn-next:hover {
+                background: var(--teal-mid);
+                transform: translateY(-1px);
+            }
+
+            .btn-next:active {
+                transform: translateY(0);
+            }
+
+        .btn-submit {
+            background: var(--amber);
+            color: white;
+            padding: 12px 36px;
+            font-size: 15px;
+        }
+
+            .btn-submit:hover {
+                background: var(--amber-warm);
+                transform: translateY(-1px);
+            }
+
+        /* THANK YOU */
+        .thankyou-screen {
+            display: none;
+            text-align: center;
+            padding: 60px 40px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+        }
+
+            .thankyou-screen.active {
+                display: block;
+            }
+
+        .ty-icon {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: var(--teal-light);
+            margin: 0 auto 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+            .ty-icon svg {
+                width: 36px;
+                height: 36px;
+            }
+
+        .thankyou-screen h2 {
+            font-family: 'Fraunces', serif;
+            font-size: 28px;
+            color: var(--teal-dark);
+            margin-bottom: 12px;
+        }
+
+        .thankyou-screen p {
+            font-size: 15px;
+            color: var(--text-mid);
+            max-width: 500px;
+            margin: 0 auto 28px;
+            line-height: 1.7;
+        }
+
+        .ty-ref {
+            display: inline-block;
+            background: var(--teal-light);
+            color: var(--teal-dark);
+            font-size: 13px;
+            font-weight: 600;
+            padding: 8px 20px;
+            border-radius: 8px;
+        }
+
+        /* VALIDATION */
+        .field-error {
+            font-size: 12px;
+            color: var(--error);
+            margin-top: 5px;
+            display: none;
+        }
+
+            .field-error.visible {
+                display: block;
+            }
+
+        .has-error select, .has-error input, .has-error textarea {
+            border-color: var(--error);
+        }
+
+        .error-toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: var(--error);
+            color: white;
+            font-size: 13px;
+            font-weight: 500;
+            padding: 12px 24px;
+            border-radius: 8px;
+            transition: transform 0.3s;
+            z-index: 999;
+            white-space: nowrap;
+        }
+
+            .error-toast.show {
+                transform: translateX(-50%) translateY(0);
+            }
+
+        @media (max-width: 600px) {
+            main {
+                padding: 16px 14px 60px;
+            }
+
+            .hero, .survey-section {
+                padding: 24px 20px;
+            }
+
+                .hero h1 {
+                    font-size: 26px;
+                }
+
+            .scale-group {
+                gap: 5px;
+            }
+
+            .radio-group.inline {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <div class="header-badge">Civic Initiative</div>
+            <div class="header-title">
+                Community Voices
+                <span>Drug Addiction Awareness &amp; Engagement Project</span>
+            </div>
+        </div>
+        <div class="progress-bar-wrap">
+            <div class="progress-meta">
+                <span class="progress-label" id="progress-label">Section 1 of 5 — Background</span>
+                <span class="progress-step" id="progress-step">20%</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progress-fill" style="width:20%"></div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <div class="hero" id="hero-block">
+            <div class="hero-tag">Anonymous Survey</div>
+            <h1>Help us build a <em>drug-free</em><br>community together.</h1>
+            <p>Your responses will directly inform our civic programme to combat drug addiction in our community. The survey takes about <strong>5–7 minutes</strong> and all responses are completely anonymous.</p>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <span class="hero-stat-num">5</span>
+                    <span class="hero-stat-label">Sections</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-num">~7 min</span>
+                    <span class="hero-stat-label">To complete</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-num">100%</span>
+                    <span class="hero-stat-label">Anonymous</span>
+                </div>
+            </div>
+            <div class="privacy-note">🔒 Your identity is never collected. Responses are used only for community research purposes.</div>
+        </div>
+
+        <div class="survey-section active" id="sec-1">
+            <div class="section-header">
+                <div class="section-num">1</div>
+                <div class="section-info">
+                    <h2>Your Background</h2>
+                    <p>Help us understand who is participating. All questions are optional.</p>
+                </div>
+            </div>
+
+            <div class="q-block">
+                <label class="q-label">What is your age group? <span class="req">*</span></label>
+                <div class="radio-group" id="q1">
+                    <div class="radio-item" data-val="under18"><span class="radio-dot"></span>Under 18</div>
+                    <div class="radio-item" data-val="18-24"><span class="radio-dot"></span>18 – 24 years</div>
+                    <div class="radio-item" data-val="25-34"><span class="radio-dot"></span>25 – 34 years</div>
+                    <div class="radio-item" data-val="35-49"><span class="radio-dot"></span>35 – 49 years</div>
+                    <div class="radio-item" data-val="50+"><span class="radio-dot"></span>50 years or above</div>
+                </div>
+                <div class="field-error" id="err-q1">Please select your age group.</div>
+            </div>
+
+            <div class="q-block">
+                <label class="q-label">What is your gender?</label>
+                <div class="radio-group inline" id="q2">
+                    <div class="radio-item" data-val="male"><span class="radio-dot"></span>Male</div>
+                    <div class="radio-item" data-val="female"><span class="radio-dot"></span>Female</div>
+                    <div class="radio-item" data-val="other"><span class="radio-dot"></span>Other / Prefer not to say</div>
+                </div>
+            </div>
+
+            <div class="q-block">
+                <label class="q-label">Which area/neighbourhood do you live in? <span class="req">*</span></label>
+                <input type="text" id="q3" placeholder="e.g. Hayatabad, University Town, Peshawar Cantonment…" />
+                <div class="field-error" id="err-q3">Please enter your area.</div>
+            </div>
+
+            <div class="q-block">
+                <label class="q-label">What is your occupation?</label>
+                <select id="q4">
+                    <option value="">— Select —</option>
+                    <option>Student</option>
+                    <option>Teacher / Educator</option>
+                    <option>Healthcare Worker</option>
+                    <option>Government / Public Sector</option>
+                    <option>NGO / Social Worker</option>
+                    <option>Business / Self-employed</option>
+                    <option>Unemployed</option>
+                    <option>Retired</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="nav-row">
+                <div></div>
+                <button class="btn btn-next" onclick="goNext(1)">Next →</button>
+            </div>
+        </div>
+
+        <div class="survey-section" id="sec-2">
+            <div class="section-header">
+                <div class="section-num">2</div>
+                <div class="section-info">
+                    <h2>Awareness &amp; Exposure</h2>
+                    <p>Tell us how much you know about drug addiction issues in your community.</p>
+                </div>
+            </div>
+
+            <div class="q-block">
+                <label class="q-label">How widespread do you think drug addiction is in your community? <span class="req">*</span></label>
+                <div class="radio-group" id="q5">
+                    <div class="radio-item" data-val="not"><span class="radio-dot"></span>Not a significant problem</div>
+                    <div class="radio-item" data-val="minor"><span class="radio-dot"></span>A minor problem</div>
+                    <div class="radio-item" data-val="moderate"><span class="radio-dot"></span>A moderate problem</div>
+                    <div class="radio-item" data-val="serious"><span class="radio-dot"></span>A serious problem</div>
+                    <div class="radio-item" data-val="crisis"><span class="radio-dot"></span>A crisis requiring urgent action</div>
+                </div>
+                <div class="field-error" id="err-q5">Please make a selection.</div>
+            </div>
+
+            <div class="q-block">
+                <label class="q-label">Do you personally know someone (friend, family, neighbour) affected by drug addiction? <span class="req">*</span></label>
+                <div class="radio-group inline" id="q6">
+                    <div class="radio-item" data-val="yes"><span class="radio-dot"></span>Yes</div>
+                    <div class="radio-item" data-val="no"><span class="radio-dot"></span>No</div>
+                    <div class="radio-item" data-val="maybe"><span class="radio-dot"></span>Not sure</div>
+                </div>
+                <div class="field-error" id="err-q6">Please make a selection.</div>
+            </div>
+
+            <div class="q-block">
+                <label class="q-label">Which substances are most commonly abused in your area? <span class="req">*</span></label>
+                <p class="q-hint">Select all that apply.</p>
+                <div class="checkbox-group" id="q7">
+                    <div class="checkbox-item" data-val="heroin"><span class="check-box"></span>Heroin / Opioids</div>
+                    <div class="checkbox-item" data-val="cannabis"><span class="check-box"></span>Cannabis / Chars</div>
+                    <div class="checkbox-item" data-val="alcohol"><span class="check-box"></span>Alcohol</div>
+                    <div class="checkbox-item" data-val="tobacco"><span class="check-box"></span>Tobacco / Naswar</div>
+                    <div class="checkbox-item" data-val="ice"><span class="check-box"></span>Ice / Crystal Meth</div>
+                    <div class="checkbox-item" data-val="pills"><span class="check-box"></span>Prescription pills / Sedatives</div>
+                    <div class="checkbox-item" data-val="glue"><span class="check-box"></span>Glue / Solvents (inhalants)</div>
+                    <div class="checkbox-item" data-val="unknown"><span class="check-box"></span>Don't know</div>
+                </div>
+                <div class="field-error" id="err-q7">Please select at least one option.</div>
+            </div>
+
+            <div class="q-block">
+                <label class="q-label">How well-informed do you feel about the effects of drug addiction?</label>
+                <div class="scale-group" id="q8">
+                    <div class="scale-item" data-val="1">1</div>
+                    <div class="scale-item" data-val="2">2</div>
+                    <div class="scale-item" data-val="3">3</div>
+                    <div class="scale-item" data-val="4">4</div>
+                    <div class="scale-item" data-val="5">5</div>
+                </div>
+                <div class="scale-labels"><span>Not informed at all</span><span>Very well informed</span></div>
+            </div>
+
+            <div class="nav-row">
+                <button class="btn btn-back" onclick="goBack(2)">← Back</button>
+                <button class="btn btn-next" onclick="goNext(2)">Next →</button>
+            </div>
+        </div>
+
+        <div class="survey-section" id="sec-3">
+            <div class="section-header">
+                <div class="section-num">3</div>
+                <div class="section-info">
+                    <h2>Community Engagement</h2>
+                    <p>Your current and potential role in fighting drug addiction.</p>
+                </div>
+            </div>
+
+            <div class="q-block">
+                <label class="q-label">Have you ever participated in any anti-drug or awareness programme? <span class="req">*</span></label>
+                <div class="radio-group inline" id="q9">
+                    <div class="radio-item" data-val="yes"><span class="radio-dot"></span>Yes</div>
+                    <div class="radio-item" data-val="no"><span class="radio-dot"></span>No</div>
+                </div>
+                <div class="field-error" id="err-q9">Please make a selection.</div>
+            </div>
+
+            <div class="q-block">
+                <label class="q-label">How willing are you to participate in community-led anti-drug activities? <span class="req">*</span></label>
+                <div class="scale-group" id="q10">
+                    <div class="scale-item" data-val="1">1</div>
+                    <div class="scale-item" data-val="2">2</div>
+                    <div class="scale-item" data-val="3">3</div>
+                    <div class="scale-item" data-val="4">4</div>
+                    <div class="scale-item" data-val="5">5</div>
+                </div>
+                <div class="scale-labels"><span>Not willing at all</span><span>Fully committed</span></div>
+                <div class="field-error" id="err-q10">Please select a rating.</div>
+            </div>
+
+            <div class="q-block">
+                <label class="q-label">Which activities would you be most willing to take part in? <span class="req">*</span></label>
+                <p class="q-hint">Select all that apply.</p>
+                <div class="checkbox-group" id="q11">
+                    <div class="checkbox-item" data-val="awareness"><span class="check-box"></span>Awareness walks / rallies</div>
+                    <div class="checkbox-item" data-val="seminars"><span class="check-box"></span>Seminars &amp; workshops</div>
+                    <div class="checkbox-item" data-val="school"><span class="check-box"></span>Youth &amp; school programmes</div>
+                    <div class="checkbox-item" data-val="counselling"><span class="check-box"></span>Counselling &amp; support groups</div>
+                    <div class="checkbox-item" data-val="rehab"><span class="check-box"></span>Volunteering at rehab centres</div>
+                    <div class="checkbox-item" data-val="social"><span class="check-box"></span>Social media campaigns</div>
+                    <div class="checkbox-item" data-val="none"><span class="check-box"></span>None at the moment</div>
+                </div>
+                <div class="field-error" id="err-q11">Please select at least one option.</div>
+            </div>
+
+            <div class="q-block">
+                <label class="q-label">Do you believe mosques, schools, and community leaders should actively speak about drug addiction?</label>
+                <div class="radio-group" id="q12">
+                    <div class="radio-item" data-val="strongly-yes"><span class="radio-dot"></span>Strongly yes</div>
+                    <div class="radio-item" data-val="yes"><span class="radio-dot"></span>Yes</div>
+                    <div class="radio-item" data-val="neutral"><span class="radio-dot"></span>Neutral</div>
+                    <div class="radio-item" data-val="no"><span class="radio-dot"></span>No</div>
+                </div>
+            </div>
+
+            <div class="nav-row">
+                <button class="btn btn-back" onclick="goBack(3)">← Back</button>
+                <button class="btn btn-next" onclick="goNext(3)">Next →</button>
+            </div>
+        </div>
+
+        <div class="survey-section" id="sec-4">
+            <div class="section-header">
+                <div class="section-num">4</div>
+                <div class="section-info">
+                    <h2>Support &amp; Resources</h2>
+                    <p>Understanding what help is available and what more is needed.</p>
+                </div>
+            </div>
+
+            <div class="q-block">
+                <label class="q-label">Are you aware of any drug rehabilitation or support centres in your area? <span class="req">*</span></label>
+                <div class="radio-group inline" id="q13">
+                    <div class="radio-item" data-val="yes"><span class="radio-dot"></span>Yes</div>
+                    <div class="radio-item" data-val="no"><span class="radio-dot"></span>No</div>
+                    <div class="radio-item" data-val="not-sure"><span class="radio-dot"></span>Not sure</div>
+                </div>
+                <div class="field-error" id="err-q13">Please make a selection.</div>
+            </div>
+
+            <div class="q-block">
+                <label class="q-label">How would you rate the availability of addiction support services in your community?</label>
+                <div class="scale-group" id="q14">
+                    <div class="scale-item" data-val="1">1</div>
+                    <div class="scale-item" data-val="2">2</div>
+                    <div class="scale-item" data-val="3">3</div>
+                    <div class="scale-item" data-val="4">4</div>
+                    <div class="scale-item" data-val="5">5</div>
+                </div>
+                <div class="scale-labels"><span>Very poor / none</span><span>Excellent</span></div>
+            </div>
+
+            <div class="q-block">
+                <label class="q-label">What do you think is the biggest barrier to seeking help for addiction? <span class="req">*</span></label>
+                <div class="radio-group" id="q15">
+                    <div class="radio-item" data-val="stigma"><span class="radio-dot"></span>Social stigma &amp; shame</div>
+                    <div class="radio-item" data-val="cost"><span class="radio-dot"></span>Cost of treatment</div>
+                    <div class="radio-item" data-val="lack-info"><span class="radio-dot"></span>Lack of information about services</div>
+                    <div class="radio-item" data-val="no-services"><span class="radio-dot"></span>No services available nearby</div>
+                    <div class="radio-item" data-val="family"><span class="radio-dot"></span>Family pressure or denial</div>
+                    <div class="radio-item" data-val="other"><span class="radio-dot"></span>Other</div>
+                </div>
+                <div class="field-error" id="err-q15">Please make a selection.</div>
+            </div>
+
+            <div class="q-block">
+                <label class="q-label">What type of support do you think families of addicts need most?</label>
+                <p class="q-hint">Select all that apply.</p>
+                <div class="checkbox-group" id="q16">
+                    <div class="checkbox-item" data-val="counselling"><span class="check-box"></span>Counselling &amp; mental health support</div>
+                    <div class="checkbox-item" data-val="financial"><span class="check-box"></span>Financial assistance for treatment</div>
+                    <div class="checkbox-item" data-val="legal"><span class="check-box"></span>Legal guidance</div>
+                    <div class="checkbox-item" data-val="groups"><span class="check-box"></span>Peer support groups</div>
+                    <div class="checkbox-item" data-val="education"><span class="check-box"></span>Education on how to help loved ones</div>
+                </div>
+            </div>
+
+            <div class="nav-row">
+                <button class="btn btn-back" onclick="goBack(4)">← Back</button>
+                <button class="btn btn-next" onclick="goNext(4)">Next →</button>
+            </div>
+        </div>
+
+        <div class="survey-section" id="sec-5">
+            <div class="section-header">
+                <div class="section-num">5</div>
+                <div class="section-info">
+                    <h2>Your Suggestions</h2>
+                    <p>Share your ideas — every voice matters in building this programme.</p>
+                </div>
+            </div>
+
+            <div class="q-block">
+                <label class="q-label">What is the most effective approach to reduce drug addiction in your community? <span class="req">*</span></label>
+                <div class="radio-group" id="q17">
+                    <div class="radio-item" data-val="education"><span class="radio-dot"></span>Education &amp; awareness from an early age</div>
+                    <div class="radio-item" data-val="law"><span class="radio-dot"></span>Stricter law enforcement</div>
+                    <div class="radio-item" data-val="treatment"><span class="radio-dot"></span>More accessible treatment &amp; rehab centres</div>
+                    <div class="radio-item" data-val="religion"><span class="radio-dot"></span>Religious &amp; moral guidance</div>
+                    <div class="radio-item" data-val="sports"><span class="radio-dot"></span>Sports &amp; positive youth activities</div>
+                    <div class="radio-item" data-val="combined"><span class="radio-dot"></span>A combination of all the above</div>
+                </div>
+                <div class="field-error" id="err-q17">Please make a selection.</div>
+            </div>
+
+            <div class="q-block">
+                <label class="q-label">How should the government prioritise its response to drug addiction?</label>
+                <div class="radio-group" id="q18">
+                    <div class="radio-item" data-val="prevention"><span class="radio-dot"></span>Prevention &amp; awareness campaigns</div>
+                    <div class="radio-item" data-val="treatment"><span class="radio-dot"></span>Treatment &amp; rehabilitation programmes</div>
+                    <div class="radio-item" data-val="enforcement"><span class="radio-dot"></span>Police &amp; enforcement action</div>
+                    <div class="radio-item" data-val="youth"><span class="radio-dot"></span>Youth employment &amp; skills development</div>
+                    <div class="radio-item" data-val="all"><span class="radio-dot"></span>Equal focus on all areas</div>
+                </div>
+            </div>
+
+            <div class="q-block">
+                <label class="q-label">Do you have any other suggestions, concerns, or comments for our programme?</label>
+                <textarea id="q19" placeholder="Share any ideas, concerns, or experiences you feel are important for us to know…" rows="5"></textarea>
+            </div>
+
+            <div class="q-block">
+                <label class="q-label">Would you like to be contacted about volunteering opportunities? (Optional)</label>
+                <p class="q-hint">If yes, enter your contact number or email below. This is entirely optional.</p>
+                <input type="text" id="q20" placeholder="Phone number or email address" />
+            </div>
+
+            <div class="nav-row">
+                <button class="btn btn-back" onclick="goBack(5)">← Back</button>
+                <button class="btn btn-submit" onclick="submitSurvey()">Submit Survey ✓</button>
+            </div>
+        </div>
+
+        <div class="thankyou-screen" id="thankyou">
+            <div class="ty-icon">
+                <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="18" cy="18" r="17" stroke="#1D9E75" stroke-width="2" />
+                    <path d="M10 18l5.5 5.5L26 12" stroke="#1D9E75" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </div>
+            <h2>Thank you for your response!</h2>
+            <p>Your input is invaluable to our community engagement programme against drug addiction. Together, we can build a safer and healthier community.</p>
+            <div class="ty-ref" id="ty-ref">Response recorded successfully</div>
+            <p style="margin-top:24px; font-size:13px; color:#6b7280;">If you have urgent concerns, please contact the local helpline or visit your nearest health centre.</p>
+        </div>
+
+    </main>
+
+    <div class="error-toast" id="toast">Please fill in all required fields.</div>
+
+    <script>
+        let currentSection = 1;
+        const totalSections = 5;
+
+        const sectionTitles = [
+        '', 'Section 1 of 5 — Background', 'Section 2 of 5 — Awareness',
+        'Section 3 of 5 — Engagement', 'Section 4 of 5 — Support',
+        'Section 5 of 5 — Suggestions'
+        ];
+
+        // Radio items
+        document.querySelectorAll('.radio-item').forEach(item => {
+        item.addEventListener('click', function() {
+        const group = this.parentElement;
+        group.querySelectorAll('.radio-item').forEach(r => r.classList.remove('selected'));
+        this.classList.add('selected');
+        clearErr(group.id);
+        });
+        });
+
+        // Checkbox items
+        document.querySelectorAll('.checkbox-item').forEach(item => {
+        item.addEventListener('click', function() {
+        this.classList.toggle('selected');
+        clearErr(this.parentElement.id);
+        });
+        });
+
+        // Scale items
+        document.querySelectorAll('.scale-item').forEach(item => {
+        item.addEventListener('click', function() {
+        const group = this.parentElement;
+        group.querySelectorAll('.scale-item').forEach(s => s.classList.remove('selected'));
+        this.classList.add('selected');
+        clearErr(group.id);
+        });
+        });
+
+        function clearErr(id) {
+        const errEl = document.getElementById('err-' + id);
+        if (errEl) errEl.classList.remove('visible');
+        const group = document.getElementById(id);
+        if (group) group.classList.remove('has-error');
+        }
+
+        function getRadioVal(id) {
+        const sel = document.querySelector('#' + id + ' .radio-item.selected');
+        return sel ? sel.dataset.val : null;
+        }
+        function getCheckboxVals(id) {
+        return [...document.querySelectorAll('#' + id + ' .checkbox-item.selected')].map(el => el.dataset.val);
+        }
+        function getScaleVal(id) {
+        const sel = document.querySelector('#' + id + ' .scale-item.selected');
+        return sel ? sel.dataset.val : null;
+        }
+        function showErr(id, msg) {
+        const el = document.getElementById('err-' + id);
+        if (el) { el.textContent = msg || el.textContent; el.classList.add('visible'); }
+        const group = document.getElementById(id);
+        if (group) group.classList.add('has-error');
+        }
+        function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg || 'Please fill in all required fields.';
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 3000);
+        }
+
+        function validateSection(n) {
+        let valid = true;
+        if (n === 1) {
+        if (!getRadioVal('q1')) { showErr('q1', 'Please select your age group.'); valid = false; }
+        if (!document.getElementById('q3').value.trim()) { showErr('q3', 'Please enter your area.'); valid = false; }
+        }
+        if (n === 2) {
+        if (!getRadioVal('q5')) { showErr('q5'); valid = false; }
+        if (!getRadioVal('q6')) { showErr('q6'); valid = false; }
+        if (getCheckboxVals('q7').length === 0) { showErr('q7', 'Please select at least one option.'); valid = false; }
+        }
+        if (n === 3) {
+        if (!getRadioVal('q9')) { showErr('q9'); valid = false; }
+        if (!getScaleVal('q10')) { showErr('q10', 'Please select a rating.'); valid = false; }
+        if (getCheckboxVals('q11').length === 0) { showErr('q11', 'Please select at least one option.'); valid = false; }
+        }
+        if (n === 4) {
+        if (!getRadioVal('q13')) { showErr('q13'); valid = false; }
+        if (!getRadioVal('q15')) { showErr('q15'); valid = false; }
+        }
+        if (n === 5) {
+        if (!getRadioVal('q17')) { showErr('q17'); valid = false; }
+        }
+        return valid;
+        }
+
+        function updateProgress(n) {
+        const pct = Math.round((n / totalSections) * 100);
+        document.getElementById('progress-fill').style.width = pct + '%';
+        document.getElementById('progress-step').textContent = pct + '%';
+        document.getElementById('progress-label').textContent = sectionTitles[n];
+        }
+
+        function goNext(n) {
+        if (!validateSection(n)) { showToast('Please fill in all required fields.'); return; }
+        document.getElementById('sec-' + n).classList.remove('active');
+        document.getElementById('sec-' + (n+1)).classList.add('active');
+        currentSection = n + 1;
+        updateProgress(n + 1);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goBack(n) {
+        document.getElementById('sec-' + n).classList.remove('active');
+        document.getElementById('sec-' + (n-1)).classList.add('active');
+        currentSection = n - 1;
+        updateProgress(n - 1);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- THIS IS THE UPDATED PART ADDED TO YOUR CODE ---
+        async function submitSurvey() {
+        if (!validateSection(5)) { showToast('Please fill in all required fields.'); return; }
+
+        const submitBtn = document.querySelector('.btn-submit');
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending...";
+
+        // Collect the actual values to send to Google Sheets
+        const surveyData = {
+        age: getRadioVal('q1'),
+        gender: getRadioVal('q2') || "Not specified",
+        area: document.getElementById('q3').value,
+        occupation: document.getElementById('q4').value,
+        problemScale: getRadioVal('q5'),
+        knowsSomeone: getRadioVal('q6'),
+        substances: getCheckboxVals('q7'),
+        infoLevel: getScaleVal('q8'),
+        participated: getRadioVal('q9'),
+        willingness: getScaleVal('q10'),
+        activities: getCheckboxVals('q11'),
+        barrier: getRadioVal('q15'),
+        suggestions: document.getElementById('q19').value,
+        contact: document.getElementById('q20').value
+        };
+
+        const scriptURL = "https://script.google.com/macros/s/AKfycbzujMs-PZzeFTfISyN2xj8Saai_0sReI_C6BLgFakzUtTKV-6L_jrmCEKKQ6bz0PduD/exec";
+
+        try {
+        // Sends the data to your Apps Script URL
+        await fetch(scriptURL, {
+        method: 'POST',
+        mode: 'no-cors', // Crucial for Google Apps Script
+        body: JSON.stringify(surveyData),
+        });
+
+        // Your original visual success logic
+        document.getElementById('sec-5').classList.remove('active');
+        document.getElementById('hero-block').style.display = 'none';
+        document.getElementById('thankyou').classList.add('active');
+        document.getElementById('progress-fill').style.width = '100%';
+        document.getElementById('progress-step').textContent = '100%';
+        document.getElementById('progress-label').textContent = 'Survey complete!';
+        const ref = 'CV-' + Date.now().toString(36).toUpperCase().slice(-6);
+        document.getElementById('ty-ref').textContent = 'Reference: ' + ref;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        } catch (error) {
+        console.error('Error!', error.message);
+        showToast('Connection error. Please try again.');
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit Survey ✓";
+        }
+        }
+    </script>
+</body>
+</html>
